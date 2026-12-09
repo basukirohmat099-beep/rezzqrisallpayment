@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk / Daftar — REZZPAYQRIS</title>
+  <meta name="theme-color" content="#04050A" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <div class="auth">
+    <!-- ============ SIDE (branding) ============ -->
+    <aside class="auth-side">
+      <a href="/" class="brand"><span class="brand-mark">R</span><span class="brand-text">REZZ<span>PAY</span><em>QRIS</em></span></a>
+      <div>
+        <span class="hud-label yellow">ACCESS_TERMINAL // SECURE_CHANNEL</span>
+        <h1 class="big">Jack in ke<br /><span class="gradient-text">Gateway QRIS</span><br />generasi berikutnya.</h1>
+        <ul>
+          <li>Invoice QRIS dinamis dengan kode unik anti-bentrok</li>
+          <li>REST API &amp; webhook HMAC-SHA256 dengan auto-retry</li>
+          <li>Saldo real-time, ledger teraudit &amp; penarikan cepat</li>
+          <li>Verifikasi OTP &amp; proteksi anti-bot berlapis</li>
+        </ul>
+      </div>
+      <div class="panel panel-pad accent-magenta" style="max-width:420px">
+        <div class="hud-label magenta">SECURITY_NOTICE</div>
+        <p class="small dim mt-8 mb-0">Tim REZZPAYQRIS tidak pernah meminta password atau kode OTP kamu. Pastikan alamat situs benar sebelum login.</p>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN (forms) ============ -->
+    <main class="auth-main">
+      <div class="panel auth-card accent-yellow">
+        <a href="/" class="brand mb-24" style="display:flex"><span class="brand-mark">R</span><span class="brand-text">REZZ<span>PAY</span><em>QRIS</em></span></a>
+
+        <!-- STEP 1: Login / Register -->
+        <section id="stepForms">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="login" role="tab">Masuk</button>
+            <button class="tab" data-tab="register" role="tab">Daftar</button>
+          </div>
+
+          <!-- LOGIN -->
+          <form id="loginForm" autocomplete="on" novalidate>
+            <div class="field">
+              <label for="lgEmail">Email</label>
+              <input id="lgEmail" name="email" type="email" placeholder="netrunner@domain.id" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="lgPass">Password</label>
+              <div class="input-group">
+                <input id="lgPass" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+                <button type="button" class="btn btn-plain btn-icon pw-toggle" aria-label="Lihat password"><i data-icon="eye"></i></button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Verifikasi Anti-Bot</label>
+              <div class="captcha-box">
+                <span class="captcha-q" data-captcha-q>…</span>
+                <input name="captcha_answer" class="input mono" inputmode="numeric" placeholder="Jawaban" autocomplete="off" required />
+                <button type="button" class="btn btn-plain btn-icon" data-captcha-refresh aria-label="Captcha baru"><i data-icon="refresh"></i></button>
+              </div>
+            </div>
+            <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn-primary btn-block btn-lg mt-8" type="submit">Masuk ke Dashboard</button>
+            <p class="small muted text-center mt-16 mb-0">Belum punya akun? <a href="/register" data-switch="register">Daftar gratis</a></p>
+          </form>
+
+          <!-- REGISTER -->
+          <form id="registerForm" class="hide" autocomplete="on" novalidate>
+            <div class="field">
+              <label for="rgName">Nama Lengkap / Nama Usaha</label>
+              <input id="rgName" name="name" type="text" placeholder="Toko Neon Digital" autocomplete="name" required />
+            </div>
+            <div class="grid-2" style="gap:12px">
+              <div class="field">
+                <label for="rgEmail">Email</label>
+                <input id="rgEmail" name="email" type="email" placeholder="kamu@domain.id" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="rgPhone">WhatsApp</label>
+                <input id="rgPhone" name="phone" type="tel" placeholder="0812xxxxxxx" autocomplete="tel" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="rgPass">Password</label>
+              <div class="input-group">
+                <input id="rgPass" name="password" type="password" placeholder="Min. 8 karakter, huruf + angka" autocomplete="new-password" required />
+                <button type="button" class="btn btn-plain btn-icon pw-toggle" aria-label="Lihat password"><i data-icon="eye"></i></button>
+              </div>
+              <div class="pw-meter" id="pwMeter" data-s="0"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="field">
+              <label>Verifikasi Anti-Bot</label>
+              <div class="captcha-box">
+                <span class="captcha-q" data-captcha-q>…</span>
+                <input name="captcha_answer" class="input mono" inputmode="numeric" placeholder="Jawaban" autocomplete="off" required />
+                <button type="button" class="btn btn-plain btn-icon" data-captcha-refresh aria-label="Captcha baru"><i data-icon="refresh"></i></button>
+              </div>
+            </div>
+            <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="checkbox mb-16"><input type="checkbox" name="agree" required /> Saya menyetujui Syarat Layanan &amp; Kebijakan Privasi REZZPAYQRIS</label>
+            <button class="btn btn-primary btn-block btn-lg" type="submit">Kirim Kode OTP</button>
+            <p class="small muted text-center mt-16 mb-0">Sudah punya akun? <a href="/login" data-switch="login">Masuk</a></p>
+          </form>
+        </section>
+
+        <!-- STEP 2: OTP -->
+        <section id="stepOtp" class="hide">
+          <span class="hud-label">OTP_VERIFICATION</span>
+          <h3 class="mt-16">Masukkan Kode Verifikasi</h3>
+          <p class="small dim">Kode 6 digit telah dikirim ke <b class="text-cyan mono" id="otpEmail">-</b>. Berlaku <span id="otpTtl">5</span> menit.</p>
+          <div class="alert warn small hide" id="devOtp"></div>
+          <form id="otpForm" novalidate>
+            <div class="otp-inputs" id="otpInputs">
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code" />
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit">Verifikasi &amp; Aktifkan Akun</button>
+          </form>
+          <div class="row between mt-16 small">
+            <button class="btn btn-plain btn-xs" id="otpBack" type="button">‹ Ubah data</button>
+            <button class="btn btn-ghost btn-xs" id="otpResend" type="button" disabled>Kirim ulang (60)</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

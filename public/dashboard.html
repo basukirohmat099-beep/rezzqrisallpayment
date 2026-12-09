@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — REZZPAYQRIS</title>
+  <meta name="theme-color" content="#04050A" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="cyber-grid" aria-hidden="true" style="opacity:.45"></div>
+
+  <div class="app" id="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <a href="/" class="brand"><span class="brand-mark">R</span><span class="brand-text">REZZ<span>PAY</span><em>QRIS</em></span></a>
+        <div class="side-role"><span class="badge badge-user">Merchant Console</span></div>
+      </div>
+      <nav class="side-nav">
+        <div class="side-group">Main</div>
+        <a href="#overview" data-view="overview"><i data-icon="grid"></i>Overview</a>
+        <a href="#transactions" data-view="transactions"><i data-icon="list"></i>Riwayat Transaksi</a>
+        <a href="#ledger" data-view="ledger"><i data-icon="ledger"></i>Mutasi Saldo</a>
+        <div class="side-group">Keuangan</div>
+        <a href="#topup" data-view="topup"><i data-icon="plus"></i>Topup Saldo</a>
+        <a href="#withdraw" data-view="withdraw"><i data-icon="out"></i>Tarik Saldo<span class="count hide" id="wdCount"></span></a>
+        <div class="side-group">Developer</div>
+        <a href="#developer" data-view="developer"><i data-icon="code"></i>Developer API</a>
+        <div class="side-group">Akun</div>
+        <a href="#settings" data-view="settings"><i data-icon="cog"></i>Pengaturan</a>
+        <a href="/admin" class="hide" id="adminLink"><i data-icon="shield"></i>Admin Command Center</a>
+      </nav>
+      <div class="side-foot">
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar">--</div>
+          <div class="meta"><b id="userName">Loading…</b><span id="userEmail">—</span></div>
+          <button class="btn btn-plain btn-icon" id="logoutBtn" title="Logout" aria-label="Logout"><i data-icon="logout"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+      <header class="topbar">
+        <div class="row">
+          <button class="btn btn-plain btn-icon menu-btn" id="menuBtn" aria-label="Menu"><i data-icon="menu"></i></button>
+          <span class="crumb">REZZPAYQRIS // <b id="crumb">OVERVIEW</b></span>
+        </div>
+        <div class="row">
+          <span class="clock" id="clock"></span>
+          <span class="badge badge-paid mono" id="topBalance">Rp 0</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- ========== VIEW: OVERVIEW ========== -->
+        <section class="view" id="view-overview">
+          <div class="page-head">
+            <div>
+              <span class="hud-label">MERCHANT_OVERVIEW</span>
+              <h1>Halo, <span class="neon-yellow" id="helloName">Netrunner</span></h1>
+              <p>Ringkasan performa pembayaran QRIS kamu secara real-time.</p>
+            </div>
+            <div class="row wrap">
+              <button class="btn btn-ghost btn-sm" data-refresh="overview"><i data-icon="refresh"></i>Refresh</button>
+              <a class="btn btn-primary btn-sm" href="#developer"><i data-icon="code"></i>API Key</a>
+            </div>
+          </div>
+
+          <div class="alert mb-24 hide" id="announcement"></div>
+
+          <div class="grid ov-top" id="ovTop">
+            <div class="panel balance-hero accent-emerald">
+              <span class="deco"></span>
+              <span class="hud-label" style="color:var(--emerald)">SALDO TERSEDIA</span>
+              <div class="amount" id="ovBalance"><small>Rp</small>0</div>
+              <div class="muted small" id="ovWdPending">Penarikan diproses: Rp 0</div>
+              <div class="row wrap mt-24">
+                <a href="#topup" class="btn btn-primary btn-sm"><i data-icon="plus"></i>Topup</a>
+                <a href="#withdraw" class="btn btn-success btn-sm"><i data-icon="out"></i>Tarik Saldo</a>
+                <a href="#ledger" class="btn btn-plain btn-sm"><i data-icon="ledger"></i>Mutasi</a>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="panel stat-card c-yellow"><div class="stat-label">Volume Hari Ini<span class="stat-icon"><i data-icon="chart"></i></span></div><div class="stat-value" id="stTodayVol">Rp 0</div><div class="stat-sub" id="stTodayCnt">0 transaksi</div><span class="bar"></span></div>
+              <div class="panel stat-card"><div class="stat-label">Net Bulan Ini<span class="stat-icon"><i data-icon="wallet"></i></span></div><div class="stat-value neon-cyan" id="stMonthNet">Rp 0</div><div class="stat-sub" id="stMonthCnt">0 transaksi</div><span class="bar"></span></div>
+              <div class="panel stat-card c-emerald"><div class="stat-label">Success Rate<span class="stat-icon"><i data-icon="check"></i></span></div><div class="stat-value neon-emerald" id="stRate">0%</div><div class="stat-sub">Invoice → PAID</div><span class="bar"></span></div>
+              <div class="panel stat-card c-magenta"><div class="stat-label">Pending<span class="stat-icon"><i data-icon="clock"></i></span></div><div class="stat-value" id="stPending">0</div><div class="stat-sub">Menunggu pembayaran</div><span class="bar"></span></div>
+            </div>
+          </div>
+
+          <div class="panel mt-24">
+            <div class="panel-head">
+              <h3 class="panel-title"><span class="dot"></span>Grafik 7 Hari Terakhir</h3>
+              <div class="chart-legend">
+                <span><i style="background:#00F0FF;color:#00F0FF"></i>Volume Payment</span>
+                <span><i style="background:#00FF9D;color:#00FF9D"></i>Topup</span>
+                <span><i style="background:#FCEE09;color:#FCEE09"></i>Jumlah Transaksi</span>
+              </div>
+            </div>
+            <div class="panel-body"><div class="chart-box"><canvas id="chart7"></canvas></div></div>
+          </div>
+
+          <div class="panel mt-24">
+            <div class="panel-head">
+              <h3 class="panel-title"><span class="dot"></span>Transaksi Terbaru</h3>
+              <a href="#transactions" class="btn btn-plain btn-xs">Lihat semua ›</a>
+            </div>
+            <div class="table-wrap"><table class="cyber-table"><thead><tr><th>ID Transaksi</th><th>Tipe</th><th class="num">Total</th><th>Status</th><th>Waktu</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: TRANSACTIONS ========== -->
+        <section class="view" id="view-transactions">
+          <div class="page-head">
+            <div><span class="hud-label">TRANSACTION_LOG</span><h1>Riwayat Transaksi</h1><p>Semua invoice QRIS (payment API &amp; topup) milik akunmu.</p></div>
+            <div class="filters">
+              <input class="input" id="trxSearch" placeholder="Cari ID / order / nominal…" />
+              <select class="input" id="trxStatus"><option value="">Semua Status</option><option>PENDING</option><option>PAID</option><option>EXPIRED</option><option>CANCELLED</option></select>
+              <select class="input" id="trxType"><option value="">Semua Tipe</option><option value="payment">Payment</option><option value="topup">Topup</option></select>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap"><table class="cyber-table">
+              <thead><tr><th>ID / Ref</th><th>Customer</th><th>Tipe</th><th class="num">Nominal</th><th class="num">Kode</th><th class="num">Total</th><th class="num">Net</th><th>Status</th><th>Dibuat</th><th></th></tr></thead>
+              <tbody id="trxBody"></tbody>
+            </table></div>
+            <div class="pager" id="trxPager"></div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: LEDGER ========== -->
+        <section class="view" id="view-ledger">
+          <div class="page-head"><div><span class="hud-label">BALANCE_LEDGER</span><h1>Mutasi Saldo</h1><p>Buku besar setiap perubahan saldo — kredit pembayaran, topup, penarikan &amp; penyesuaian.</p></div></div>
+          <div class="panel">
+            <div class="table-wrap"><table class="cyber-table">
+              <thead><tr><th>Waktu</th><th>Arah</th><th>Sumber</th><th>Referensi</th><th>Keterangan</th><th class="num">Nominal</th><th class="num">Saldo Akhir</th></tr></thead>
+              <tbody id="ledgerBody"></tbody>
+            </table></div>
+            <div class="pager" id="ledgerPager"></div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: TOPUP ========== -->
+        <section class="view" id="view-topup">
+          <div class="page-head"><div><span class="hud-label yellow">TOPUP_MODULE</span><h1>Topup Saldo via QRIS</h1><p>Isi saldo REZZPAYQRIS dengan scan QRIS — kode unik ditambahkan otomatis dan saldo masuk setelah terverifikasi.</p></div></div>
+          <div class="grid-2" style="align-items:start">
+            <form class="panel panel-pad-lg accent-yellow" id="topupForm" novalidate>
+              <div class="field">
+                <label for="topupAmount">Nominal Topup</label>
+                <div class="input-group"><span class="input-prefix">Rp</span><input id="topupAmount" name="amount" class="mono" inputmode="numeric" placeholder="100.000" required /></div>
+                <div class="quick-amounts" id="topupQuick">
+                  <button type="button" data-v="25000">25rb</button><button type="button" data-v="50000">50rb</button>
+                  <button type="button" data-v="100000">100rb</button><button type="button" data-v="250000">250rb</button>
+                  <button type="button" data-v="500000">500rb</button><button type="button" data-v="1000000">1jt</button>
+                </div>
+              </div>
+              <div class="summary-box mb-24">
+                <div class="line"><span>Nominal</span><span id="tpBase">Rp 0</span></div>
+                <div class="line"><span>Kode unik</span><span class="text-magenta">+ 1 s/d 999</span></div>
+                <div class="line total"><span>Saldo bertambah</span><span id="tpNet">≈ Rp 0</span></div>
+              </div>
+              <button class="btn btn-primary btn-block btn-lg" type="submit"><i data-icon="qr"></i>Buat QRIS Topup</button>
+            </form>
+            <div class="panel panel-pad-lg">
+              <span class="hud-label">PROTOCOL</span>
+              <ol class="steps-list">
+                <li>Masukkan nominal topup lalu klik <b>Buat QRIS Topup</b>.</li>
+                <li>Halaman checkout terbuka dengan QRIS dinamis &amp; total bayar berkode unik.</li>
+                <li>Bayar <b class="text-yellow">tepat sesuai total</b> (termasuk kode unik) dari e-wallet / m-banking.</li>
+                <li>Saldo otomatis bertambah setelah mutasi terverifikasi oleh sistem.</li>
+              </ol>
+              <div class="alert warn small mt-16">Pembayaran dengan nominal berbeda dari total (tanpa kode unik) tidak dapat diverifikasi otomatis.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: WITHDRAW ========== -->
+        <section class="view" id="view-withdraw">
+          <div class="page-head"><div><span class="hud-label" style="color:var(--emerald)">WITHDRAW_MODULE</span><h1>Tarik Saldo</h1><p>Cairkan saldo ke rekening bank atau e-wallet. Diproses oleh Admin Command Center.</p></div></div>
+          <div class="grid-2" style="align-items:start">
+            <form class="panel panel-pad-lg accent-emerald" id="wdForm" novalidate>
+              <div class="row between mb-16"><span class="muted small">Saldo tersedia</span><b class="mono neon-emerald" id="wdBalance">Rp 0</b></div>
+              <div class="field">
+                <label for="wdAmount">Nominal Penarikan</label>
+                <div class="input-group"><span class="input-prefix">Rp</span><input id="wdAmount" name="amount" class="mono" inputmode="numeric" placeholder="50.000" required /></div>
+                <span class="hint" id="wdMinHint">Minimal Rp 50.000</span>
+              </div>
+              <div class="grid-2" style="gap:12px">
+                <div class="field"><label for="wdMethod">Bank / E-Wallet</label><select id="wdMethod" name="method" required></select></div>
+                <div class="field"><label for="wdAcc">No. Rekening / HP</label><input id="wdAcc" name="account_number" class="mono" inputmode="numeric" placeholder="1234567890" required /></div>
+              </div>
+              <div class="field"><label for="wdName">Nama Pemilik Rekening</label><input id="wdName" name="account_name" placeholder="Sesuai buku tabungan" required /></div>
+              <div class="field"><label for="wdPass">Konfirmasi Password</label><input id="wdPass" name="password" type="password" autocomplete="current-password" placeholder="Password akun" required /></div>
+              <div class="summary-box mb-24">
+                <div class="line"><span>Dipotong dari saldo</span><span id="wdSumAmount">Rp 0</span></div>
+                <div class="line"><span>Biaya penarikan</span><span class="text-magenta" id="wdSumFee">- Rp 0</span></div>
+                <div class="line total"><span>Diterima</span><span id="wdSumNet">Rp 0</span></div>
+              </div>
+              <button class="btn btn-success btn-block btn-lg" type="submit"><i data-icon="out"></i>Ajukan Penarikan</button>
+            </form>
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title"><span class="dot"></span>Riwayat Penarikan</h3></div>
+              <div class="table-wrap"><table class="cyber-table"><thead><tr><th>ID</th><th>Tujuan</th><th class="num">Diterima</th><th>Status</th></tr></thead><tbody id="wdBody"></tbody></table></div>
+              <div class="pager" id="wdPager"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: DEVELOPER ========== -->
+        <section class="view" id="view-developer">
+          <div class="page-head"><div><span class="hud-label yellow">DEVELOPER_API</span><h1>Developer API &amp; Webhook</h1><p>Kelola API key, webhook URL, secret HMAC, dan pantau log pengiriman webhook.</p></div></div>
+          <div class="grid-2" style="align-items:start">
+            <div class="panel panel-pad-lg accent-yellow">
+              <div class="row between"><span class="hud-label yellow">API_KEY</span><span class="badge" id="keyBadge">—</span></div>
+              <div class="secret-box mt-16"><span class="flex-1" id="keyPrefix">Belum ada API key</span></div>
+              <p class="small muted mt-16">API key disimpan dalam bentuk hash SHA-256 dan <b>hanya ditampilkan sekali</b> saat dibuat. Generate ulang akan menonaktifkan key lama.</p>
+              <div class="row wrap">
+                <button class="btn btn-primary btn-sm" id="genKeyBtn"><i data-icon="bolt"></i>Generate API Key</button>
+              </div>
+              <hr />
+              <div class="field mb-0"><label>Base URL</label>
+                <div class="input-group"><input class="input mono" id="baseUrl" readonly /><button class="btn btn-plain btn-icon" data-copy-from="baseUrl" aria-label="Copy"><i data-icon="copy"></i></button></div>
+              </div>
+            </div>
+
+            <div class="panel panel-pad-lg accent-magenta">
+              <span class="hud-label magenta">WEBHOOK_CONFIG</span>
+              <form id="whForm" class="mt-16" novalidate>
+                <div class="field"><label for="whUrl">Webhook URL (default)</label><input id="whUrl" name="webhook_url" class="mono" placeholder="https://tokokamu.id/webhook/rezzpay" />
+                  <span class="hint">Bisa di-override per invoice via parameter <span class="inline-code">callback_url</span>.</span></div>
+                <div class="row wrap"><button class="btn btn-primary btn-sm" type="submit">Simpan URL</button><button class="btn btn-ghost btn-sm" type="button" id="whTestBtn"><i data-icon="hook"></i>Kirim Webhook Uji</button></div>
+              </form>
+              <hr />
+              <div class="field mb-0"><label>Webhook Secret (HMAC-SHA256)</label>
+                <div class="secret-box"><span class="flex-1" id="whSecret">••••••••••••••••••••••••</span>
+                  <button class="btn btn-plain btn-xs" id="whReveal">Lihat</button><button class="btn btn-plain btn-xs" id="whCopy"><i data-icon="copy"></i></button></div>
+                <button class="btn btn-danger btn-xs mt-8" id="whRegen" style="align-self:flex-start">Regenerate Secret</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block mt-24">
+            <div class="code-head"><div class="dots"><i></i><i></i><i></i></div><span class="hud-label">QUICK_START // cURL</span></div>
+            <button class="btn btn-plain btn-xs copy-btn" id="copyQuick"><i data-icon="copy"></i>Copy</button>
+            <pre><code id="quickCode"></code></pre>
+          </div>
+
+          <div class="panel mt-24">
+            <div class="panel-head"><h3 class="panel-title"><span class="dot"></span>Log Webhook (30 terakhir)</h3><button class="btn btn-plain btn-xs" data-refresh="developer"><i data-icon="refresh"></i>Refresh</button></div>
+            <div class="table-wrap"><table class="cyber-table"><thead><tr><th>Waktu</th><th>Event</th><th>Transaksi</th><th>Status</th><th>HTTP</th><th>Percobaan</th><th>Respons</th><th></th></tr></thead><tbody id="whBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- ========== VIEW: SETTINGS ========== -->
+        <section class="view" id="view-settings">
+          <div class="page-head"><div><span class="hud-label">ACCOUNT_SETTINGS</span><h1>Pengaturan Akun</h1><p>Perbarui profil merchant dan keamanan akun.</p></div></div>
+          <div class="grid-2" style="align-items:start">
+            <form class="panel panel-pad-lg" id="profileForm" novalidate>
+              <span class="hud-label">PROFILE</span>
+              <div class="field mt-16"><label for="pfName">Nama / Nama Usaha</label><input id="pfName" name="name" required /></div>
+              <div class="field"><label for="pfEmail">Email</label><input id="pfEmail" disabled /></div>
+              <div class="field"><label for="pfPhone">WhatsApp</label><input id="pfPhone" name="phone" type="tel" /></div>
+              <button class="btn btn-primary btn-sm" type="submit">Simpan Profil</button>
+            </form>
+            <form class="panel panel-pad-lg accent-magenta" id="passwordForm" novalidate>
+              <span class="hud-label magenta">SECURITY</span>
+              <div class="field mt-16"><label for="pwOld">Password Lama</label><input id="pwOld" name="current_password" type="password" autocomplete="current-password" required /></div>
+              <div class="field"><label for="pwNew">Password Baru</label><input id="pwNew" name="new_password" type="password" autocomplete="new-password" required /></div>
+              <div class="field"><label for="pwNew2">Ulangi Password Baru</label><input id="pwNew2" name="confirm" type="password" autocomplete="new-password" required /></div>
+              <button class="btn btn-danger btn-sm" type="submit">Ganti Password</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout QRIS — REZZPAYQRIS</title>
+  <meta name="theme-color" content="#04050A" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="page-center" data-page="pay">
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <div style="width:min(980px,100%)">
+    <div class="checkout-top">
+      <a href="/" class="brand"><span class="brand-mark">R</span><span class="brand-text">REZZ<span>PAY</span><em>QRIS</em></span></a>
+      <span class="hud-label">SECURE_CHECKOUT // TLS</span>
+    </div>
+
+    <!-- LOADING -->
+    <div class="panel status-screen" id="stLoading">
+      <div class="spinner" style="width:44px;height:44px;margin:0 auto 18px"></div>
+      <div class="hud-label">DECRYPTING_INVOICE…</div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="panel checkout accent-yellow hide" id="stPending">
+      <div class="left">
+        <span class="hud-label yellow">INVOICE</span>
+        <h2 class="mt-8 mb-8" id="merchantName" style="font-size:1.35rem">—</h2>
+        <p class="small muted mb-16" id="trxDesc">—</p>
+
+        <div class="label">Total yang harus dibayar</div>
+        <div class="row wrap" style="gap:14px;margin-top:6px">
+          <div class="amount-big" id="totalAmount">Rp 0</div>
+          <button class="btn btn-plain btn-xs" id="copyTotal"><i data-icon="copy"></i>Salin</button>
+        </div>
+        <div class="alert warn unique-note">
+          Bayar <b>TEPAT</b> sesuai nominal di atas termasuk <b class="text-magenta">kode unik <span id="uniqueCode">0</span></b> agar pembayaran terverifikasi otomatis.
+        </div>
+
+        <div class="summary-box mt-16">
+          <div class="line"><span>Nominal</span><span id="baseAmount">Rp 0</span></div>
+          <div class="line"><span>Kode unik</span><span class="text-magenta" id="uniqueLine">+0</span></div>
+          <div class="line total"><span>Total</span><span id="totalLine">Rp 0</span></div>
+        </div>
+
+        <dl class="kv mt-16 small">
+          <dt>ID Transaksi</dt><dd class="mono" id="trxId">—</dd>
+          <dt>Order</dt><dd class="mono" id="merchantRef">—</dd>
+        </dl>
+
+        <div class="countdown" id="countdownBox">
+          <span class="stat-icon" style="width:40px;height:40px;display:grid;place-items:center;color:var(--cyan)"><i data-icon="clock"></i></span>
+          <div>
+            <div class="label">Sisa waktu pembayaran</div>
+            <div class="time" id="countdown">--:--</div>
+          </div>
+        </div>
+        <div class="progress mt-8"><span id="timeBar" style="width:100%"></span></div>
+      </div>
+
+      <div class="right">
+        <span class="qris-tag">QRIS</span>
+        <div class="qr-shell">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="qr-frame"><img id="qrImage" alt="Kode QRIS pembayaran" width="300" height="300" /></div>
+        </div>
+        <p class="small dim mt-16 mb-8">Scan dengan <b>GoPay, OVO, DANA, ShopeePay, LinkAja</b> atau mobile banking apa pun.</p>
+        <p class="tiny muted mb-16">NMID / Nama QRIS: <span class="mono" id="qrisName">REZZPAYQRIS</span></p>
+        <div class="row wrap" style="justify-content:center">
+          <button class="btn btn-ghost btn-sm" id="downloadQr"><i data-icon="download"></i>Unduh QR</button>
+          <button class="btn btn-primary btn-sm hide" id="simulateBtn"><i data-icon="bolt"></i>Simulasi Bayar</button>
+        </div>
+        <div class="live-indicator mt-24"><span class="pulse-dot"></span><span id="pollText">Menunggu pembayaran · auto-check</span></div>
+        <ol class="steps-list" style="text-align:left;max-width:320px">
+          <li>Buka aplikasi e-wallet / m-banking.</li>
+          <li>Pilih menu <b>Scan / Bayar QRIS</b>.</li>
+          <li>Pastikan nominal sesuai, lalu konfirmasi.</li>
+          <li>Halaman ini otomatis berubah saat pembayaran diterima.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- PAID -->
+    <div class="panel status-screen accent-emerald hide" id="stPaid">
+      <div class="status-icon ok"><i data-icon="check"></i></div>
+      <span class="hud-label" style="color:var(--emerald)">PAYMENT_CONFIRMED</span>
+      <h2 class="mt-16">Pembayaran Berhasil</h2>
+      <div class="amount-big" style="color:var(--emerald);text-shadow:var(--glow-emerald)" id="paidAmount">Rp 0</div>
+      <p class="dim mt-16" id="paidInfo">Terima kasih! Pembayaran telah terverifikasi.</p>
+      <div class="row wrap mt-24" style="justify-content:center">
+        <a class="btn btn-primary" id="receiptBtn" href="#"><i data-icon="ledger"></i>Lihat Struk Digital</a>
+        <a class="btn btn-ghost hide" id="backMerchant" href="#">Kembali ke Merchant</a>
+      </div>
+      <p class="small muted mt-16 hide" id="redirectNote"></p>
+    </div>
+
+    <!-- EXPIRED / CANCELLED / NOT FOUND -->
+    <div class="panel status-screen accent-magenta hide" id="stFail">
+      <div class="status-icon bad"><i data-icon="x"></i></div>
+      <span class="hud-label magenta" id="failCode">INVOICE_EXPIRED</span>
+      <h2 class="mt-16" id="failTitle">Invoice Kedaluwarsa</h2>
+      <p class="dim" id="failText">Batas waktu pembayaran telah habis. Silakan buat pesanan baru di merchant.</p>
+      <a class="btn btn-ghost mt-16" href="/">Ke Beranda REZZPAYQRIS</a>
+    </div>
+
+    <p class="text-center tiny muted mt-24">Diproses aman oleh <b class="text-yellow">REZZPAYQRIS</b> — QRIS Payment Gateway &amp; API Aggregator</p>
+  </div>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

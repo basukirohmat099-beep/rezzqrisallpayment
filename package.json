@@ -1,0 +1,35 @@
+{
+  "name": "rezzpayqris-base",
+  "version": "1.0.0",
+  "description": "REZZPAYQRIS — QRIS Payment Gateway & API Aggregator (kode unik, REST API, Webhook HMAC-SHA256)",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "migrate": "node index.js --migrate-only"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "qris",
+    "payment-gateway",
+    "express",
+    "webhook",
+    "rezzpayqris"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.3",
+    "nodemailer": "^10.6.5",
+    "qrcode": "^1.5.4"
+  }
+}

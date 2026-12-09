@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Command Center — REZZPAYQRIS</title>
+  <meta name="theme-color" content="#04050A" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-theme">
+  <div class="cyber-grid" aria-hidden="true" style="opacity:.4"></div>
+
+  <div class="app" id="app">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <a href="/" class="brand"><span class="brand-mark">R</span><span class="brand-text">REZZ<span>PAY</span><em>QRIS</em></span></a>
+        <div class="side-role"><span class="cmd-badge">▲ ADMIN COMMAND CENTER</span></div>
+      </div>
+      <nav class="side-nav">
+        <div class="side-group">Monitoring</div>
+        <a href="#overview" data-view="overview"><i data-icon="radar"></i>Command Overview</a>
+        <a href="#transactions" data-view="transactions"><i data-icon="list"></i>Semua Transaksi</a>
+        <a href="#mutations" data-view="mutations"><i data-icon="terminal"></i>Mutasi &amp; Simulator</a>
+        <a href="#webhooks" data-view="webhooks"><i data-icon="hook"></i>Webhook Monitor<span class="count hide" id="whFailCount"></span></a>
+        <div class="side-group">Manajemen</div>
+        <a href="#withdrawals" data-view="withdrawals"><i data-icon="out"></i>Penarikan Saldo<span class="count hide" id="wdPendCount"></span></a>
+        <a href="#users" data-view="users"><i data-icon="users"></i>Merchant &amp; User</a>
+        <div class="side-group">Sistem</div>
+        <a href="#settings" data-view="settings"><i data-icon="cog"></i>Pengaturan Sistem</a>
+        <a href="#audit" data-view="audit"><i data-icon="shield"></i>Audit Log</a>
+        <a href="/dashboard"><i data-icon="home"></i>Dashboard User</a>
+      </nav>
+      <div class="side-foot">
+        <div class="user-chip">
+          <div class="avatar admin" id="adminAvatar">AD</div>
+          <div class="meta"><b id="adminName">Admin</b><span id="adminEmail">—</span></div>
+          <button class="btn btn-plain btn-icon" id="logoutBtn" title="Logout" aria-label="Logout"><i data-icon="logout"></i></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+      <header class="topbar">
+        <div class="row">
+          <button class="btn btn-plain btn-icon menu-btn" id="menuBtn" aria-label="Menu"><i data-icon="menu"></i></button>
+          <span class="crumb">COMMAND_CENTER // <b id="crumb">OVERVIEW</b></span>
+        </div>
+        <div class="row">
+          <span class="live-indicator" id="sysLive"><span class="pulse-dot"></span>SYSTEM ONLINE</span>
+          <span class="clock" id="clock"></span>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- ========== OVERVIEW ========== -->
+        <section class="view" id="view-overview">
+          <div class="page-head">
+            <div><span class="hud-label magenta">COMMAND_OVERVIEW</span><h1>Night City <span class="neon-magenta">Command Center</span></h1><p>Pantau volume, revenue, penarikan, webhook, dan kesehatan sistem REZZPAYQRIS.</p></div>
+            <button class="btn btn-ghost btn-sm" data-refresh="overview"><i data-icon="refresh"></i>Refresh</button>
+          </div>
+
+          <div class="alert danger mb-24 hide" id="qrisWarn"></div>
+
+          <div class="grid-4">
+            <div class="panel stat-card c-yellow"><div class="stat-label">Volume Hari Ini<span class="stat-icon"><i data-icon="chart"></i></span></div><div class="stat-value neon-yellow" id="aTodayVol">Rp 0</div><div class="stat-sub" id="aTodayCnt">0 PAID</div><span class="bar"></span></div>
+            <div class="panel stat-card c-emerald"><div class="stat-label">Revenue Fee (Bulan)<span class="stat-icon"><i data-icon="wallet"></i></span></div><div class="stat-value neon-emerald" id="aMonthFee">Rp 0</div><div class="stat-sub" id="aTodayFee">Hari ini Rp 0</div><span class="bar"></span></div>
+            <div class="panel stat-card"><div class="stat-label">Saldo Mengendap<span class="stat-icon"><i data-icon="ledger"></i></span></div><div class="stat-value neon-cyan" id="aHeld">Rp 0</div><div class="stat-sub" id="aUsers">0 merchant</div><span class="bar"></span></div>
+            <div class="panel stat-card c-magenta"><div class="stat-label">WD Pending<span class="stat-icon"><i data-icon="out"></i></span></div><div class="stat-value neon-magenta" id="aWdAmt">Rp 0</div><div class="stat-sub" id="aWdCnt">0 permintaan</div><span class="bar"></span></div>
+          </div>
+
+          <div class="grid mt-24 ov-top">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 class="panel-title"><span class="dot" style="background:var(--magenta);box-shadow:var(--glow-magenta)"></span>Volume Platform 7 Hari</h3>
+                <div class="chart-legend"><span><i style="background:#00F0FF;color:#00F0FF"></i>Volume</span><span><i style="background:#FF003C;color:#FF003C"></i>Fee</span><span><i style="background:#FCEE09;color:#FCEE09"></i>Transaksi</span></div>
+              </div>
+              <div class="panel-body"><div class="chart-box"><canvas id="adminChart"></canvas></div></div>
+            </div>
+            <div class="panel accent-magenta">
+              <div class="panel-head"><h3 class="panel-title"><span class="dot"></span>System Status</h3><button class="btn btn-plain btn-xs" id="runWorker"><i data-icon="bolt"></i>Run Worker</button></div>
+              <div class="panel-body"><ul class="sys-list" id="sysList"></ul></div>
+            </div>
+          </div>
+
+          <div class="grid-3 mt-24">
+            <div class="panel stat-card"><div class="stat-label">Invoice Pending</div><div class="stat-value" id="aPending">0</div><div class="stat-sub" id="aCreated">0 dibuat hari ini</div></div>
+            <div class="panel stat-card c-emerald"><div class="stat-label">Webhook 24 Jam</div><div class="stat-value"><span class="text-emerald" id="aWhOk">0</span> <span class="muted small">ok</span> · <span class="text-magenta" id="aWhFail">0</span> <span class="muted small">fail</span></div><div class="stat-sub" id="aWhRetry">0 retrying</div></div>
+            <div class="panel stat-card c-yellow"><div class="stat-label">Mutasi Tak Cocok 24 Jam</div><div class="stat-value" id="aUnmatched">0</div><div class="stat-sub">Perlu dicek manual</div></div>
+          </div>
+
+          <div class="panel mt-24">
+            <div class="panel-head"><h3 class="panel-title"><span class="dot"></span>Transaksi Terbaru (Semua Merchant)</h3><a class="btn btn-plain btn-xs" href="#transactions">Lihat semua ›</a></div>
+            <div class="table-wrap"><table class="cyber-table"><thead><tr><th>ID</th><th>Merchant</th><th>Tipe</th><th class="num">Total</th><th>Status</th><th>Waktu</th></tr></thead><tbody id="aRecent"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- ========== TRANSACTIONS ========== -->
+        <section class="view" id="view-transactions">
+          <div class="page-head">
+            <div><span class="hud-label magenta">GLOBAL_TRANSACTIONS</span><h1>Semua Transaksi</h1><p>Monitoring seluruh invoice. Tandai PAID manual untuk pembayaran terlambat / mutasi tak cocok.</p></div>
+            <div class="filters">
+              <input class="input" id="tSearch" placeholder="ID / ref / email / nominal" />
+              <select class="input" id="tStatus"><option value="">Semua Status</option><option>PENDING</option><option>PAID</option><option>EXPIRED</option><option>CANCELLED</option></select>
+              <select class="input" id="tType"><option value="">Semua Tipe</option><option value="payment">Payment</option><option value="topup">Topup</option></select>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap"><table class="cyber-table"><thead><tr><th>ID / Ref</th><th>Merchant</th><th>Tipe</th><th class="num">Total</th><th class="num">Fee</th><th>Status</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody id="tBody"></tbody></table></div>
+            <div class="pager" id="tPager"></div>
+          </div>
+        </section>
+
+        <!-- ========== MUTATIONS ========== -->
+        <section class="view" id="view-mutations">
+          <div class="page-head"><div><span class="hud-label magenta">MUTATION_ENGINE</span><h1>Mutasi &amp; Simulator</h1><p>Log mutasi masuk dari provider. Gunakan simulator untuk menguji auto-match kode unik.</p></div></div>
+          <div class="grid ov-top" style="align-items:start">
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title"><span class="dot"></span>Log Mutasi</h3><button class="btn btn-plain btn-xs" data-refresh="mutations"><i data-icon="refresh"></i>Refresh</button></div>
+              <div class="table-wrap"><table class="cyber-table"><thead><tr><th>Waktu</th><th>Provider</th><th>Ref</th><th>Issuer</th><th class="num">Nominal</th><th>Match</th></tr></thead><tbody id="mBody"></tbody></table></div>
+              <div class="pager" id="mPager"></div>
+            </div>
+            <form class="panel panel-pad-lg accent-yellow" id="simForm" novalidate>
+              <span class="hud-label yellow">PAYMENT_SIMULATOR</span>
+              <p class="small dim mt-16">Kirim mutasi kredit palsu dengan nominal tertentu. Jika cocok dengan invoice PENDING (total + kode unik), transaksi otomatis PAID &amp; webhook terkirim.</p>
+              <div class="field"><label for="simAmount">Nominal Mutasi (persis)</label><div class="input-group"><span class="input-prefix">Rp</span><input id="simAmount" class="mono" inputmode="numeric" placeholder="50127" required /></div></div>
+              <div class="field"><label for="simIssuer">Issuer</label><select id="simIssuer"><option>GOPAY</option><option>OVO</option><option>DANA</option><option>SHOPEEPAY</option><option>BCA</option><option>BRIMO</option><option>LIVIN</option></select></div>
+              <button class="btn btn-primary btn-block" type="submit"><i data-icon="bolt"></i>Inject Mutasi</button>
+              <div class="alert warn small mt-16">Simulator hanya untuk pengujian. Pada production gunakan <span class="inline-code">MUTATION_PROVIDER=http</span>.</div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ========== WEBHOOKS ========== -->
+        <section class="view" id="view-webhooks">
+          <div class="page-head">
+            <div><span class="hud-label magenta">WEBHOOK_MONITOR</span><h1>Webhook Monitor</h1><p>Seluruh pengiriman webhook ke server merchant beserta status retry.</p></div>
+            <div class="filters"><select class="input" id="whStatus"><option value="">Semua Status</option><option>SUCCESS</option><option>RETRYING</option><option>FAILED</option><option>PENDING</option></select></div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap"><table class="cyber-table"><thead><tr><th>Waktu</th><th>Merchant</th><th>Event</th><th>URL</th><th>Status</th><th>HTTP</th><th>Try</th><th>Respons</th><th></th></tr></thead><tbody id="whBody"></tbody></table></div>
+            <div class="pager" id="whPager"></div>
+          </div>
+        </section>
+
+        <!-- ========== WITHDRAWALS ========== -->
+        <section class="view" id="view-withdrawals">
+          <div class="page-head">
+            <div><span class="hud-label magenta">WITHDRAW_QUEUE</span><h1>Penarikan Saldo</h1><p>Approve setelah dana ditransfer manual, atau reject (saldo otomatis dikembalikan).</p></div>
+            <div class="tabs" id="wdTabs"><button class="tab active" data-s="PENDING">Pending</button><button class="tab" data-s="APPROVED">Approved</button><button class="tab" data-s="REJECTED">Rejected</button><button class="tab" data-s="">Semua</button></div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap"><table class="cyber-table"><thead><tr><th>ID / Waktu</th><th>Merchant</th><th>Tujuan</th><th class="num">Nominal</th><th class="num">Transfer</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="wdBody"></tbody></table></div>
+            <div class="pager" id="wdPager"></div>
+          </div>
+        </section>
+
+        <!-- ========== USERS ========== -->
+        <section class="view" id="view-users">
+          <div class="page-head">
+            <div><span class="hud-label magenta">MERCHANT_REGISTRY</span><h1>Merchant &amp; User</h1><p>Kelola status akun dan penyesuaian saldo (tercatat di ledger &amp; audit log).</p></div>
+            <div class="filters">
+              <input class="input" id="uSearch" placeholder="Nama / email / WA" />
+              <select class="input" id="uStatus"><option value="">Semua Status</option><option value="active">Active</option><option value="suspended">Suspended</option></select>
+              <select class="input" id="uRole"><option value="">Semua Role</option><option value="user">Merchant</option><option value="admin">Admin</option></select>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap"><table class="cyber-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th class="num">Saldo</th><th class="num">Volume PAID</th><th>API</th><th>Login Terakhir</th><th>Aksi</th></tr></thead><tbody id="uBody"></tbody></table></div>
+            <div class="pager" id="uPager"></div>
+          </div>
+        </section>
+
+        <!-- ========== SETTINGS ========== -->
+        <section class="view" id="view-settings">
+          <div class="page-head"><div><span class="hud-label magenta">SYSTEM_CONFIG</span><h1>Pengaturan Sistem</h1><p>Konfigurasi QRIS induk, biaya, kode unik, batas transaksi &amp; penarikan.</p></div></div>
+          <form id="settingsForm" novalidate>
+            <div class="panel panel-pad-lg accent-yellow">
+              <span class="hud-label yellow">MASTER_QRIS (STATIS)</span>
+              <div class="field mt-16"><label for="sQris">String QRIS Statis (hasil decode QR merchant)</label>
+                <textarea id="sQris" name="qris_static" placeholder="00020101021126...6304XXXX"></textarea>
+                <span class="hint">Dikonversi otomatis menjadi QRIS dinamis (tag 54) per invoice. Kosongkan untuk memakai QRIS DEMO (tidak bisa dibayar sungguhan).</span></div>
+              <div id="qrisInfo" class="mb-16"></div>
+              <div class="row wrap"><button type="button" class="btn btn-plain btn-sm" id="useDemo">Isi QRIS Demo</button></div>
+            </div>
+
+            <div class="panel panel-pad-lg mt-24">
+              <span class="hud-label">FEE_&amp;_LIMITS</span>
+              <div class="settings-grid mt-16">
+                <div class="field"><label>Nama Tampilan QRIS</label><input name="merchant_display_name" /></div>
+                <div class="field"><label>Fee Payment (%)</label><input name="fee_percent" class="mono" inputmode="decimal" /></div>
+                <div class="field"><label>Fee Flat (Rp)</label><input name="fee_flat" class="mono" inputmode="numeric" /></div>
+                <div class="field"><label>Fee Topup (%)</label><input name="topup_fee_percent" class="mono" inputmode="decimal" /></div>
+                <div class="field"><label>Kode Unik Min</label><input name="unique_code_min" class="mono" inputmode="numeric" /></div>
+                <div class="field"><label>Kode Unik Max</label><input name="unique_code_max" class="mono" inputmode="numeric" /></div>
+                <div class="field"><label>Expired Invoice (menit)</label><input name="trx_expiry_minutes" class="mono" inputmode="numeric" /></div>
+                <div class="field"><label>Min Transaksi (Rp)</label><input name="min_transaction" class="mono" inputmode="numeric" /></div>
+                <div class="field"><label>Max Transaksi (Rp)</label><input name="max_transaction" class="mono" inputmode="numeric" /></div>
+                <div class="field"><label>Min Penarikan (Rp)</label><input name="min_withdraw" class="mono" inputmode="numeric" /></div>
+                <div class="field"><label>Biaya Penarikan (Rp)</label><input name="withdraw_fee" class="mono" inputmode="numeric" /></div>
+              </div>
+            </div>
+
+            <div class="panel panel-pad-lg mt-24 accent-magenta">
+              <span class="hud-label magenta">SYSTEM_SWITCHES</span>
+              <div class="row between mt-16 mb-16"><div><b>Maintenance Mode</b><div class="small muted">Tolak pembuatan invoice baru (API &amp; topup).</div></div><label class="switch"><input type="checkbox" name="maintenance_mode" /><span></span></label></div>
+              <div class="row between mb-16"><div><b>Registrasi Merchant Baru</b><div class="small muted">Izinkan pendaftaran akun baru dari halaman daftar.</div></div><label class="switch"><input type="checkbox" name="register_enabled" /><span></span></label></div>
+              <div class="field mb-0"><label>Pengumuman Dashboard User</label><input name="announcement" placeholder="Pesan broadcast untuk seluruh merchant" /></div>
+            </div>
+
+            <div class="row mt-24" style="justify-content:flex-end"><button class="btn btn-primary btn-lg" type="submit"><i data-icon="check"></i>Simpan Pengaturan</button></div>
+          </form>
+        </section>
+
+        <!-- ========== AUDIT ========== -->
+        <section class="view" id="view-audit">
+          <div class="page-head"><div><span class="hud-label magenta">AUDIT_TRAIL</span><h1>Audit Log</h1><p>Jejak seluruh aksi sensitif user &amp; admin.</p></div></div>
+          <div class="panel">
+            <div class="table-wrap"><table class="cyber-table"><thead><tr><th>Waktu</th><th>Aktor</th><th>Aksi</th><th>Target</th><th>Meta</th><th>IP</th></tr></thead><tbody id="aBody"></tbody></table></div>
+            <div class="pager" id="aPager"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

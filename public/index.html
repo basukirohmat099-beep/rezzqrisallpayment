@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REZZPAYQRIS — QRIS Payment Gateway & API Aggregator Kode Unik</title>
+  <meta name="description" content="REZZPAYQRIS: payment gateway QRIS dengan kode unik, REST API, dan webhook HMAC-SHA256. Terima pembayaran dari semua e-wallet & mobile banking dalam hitungan detik." />
+  <meta name="theme-color" content="#04050A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand" aria-label="REZZPAYQRIS">
+        <span class="brand-mark">R</span>
+        <span class="brand-text">REZZ<span>PAY</span><em>QRIS</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#fitur">Fitur</a>
+        <a href="#alur">Alur</a>
+        <a href="#ekosistem">Ekosistem</a>
+        <a href="#api">API</a>
+        <a href="#faq">FAQ</a>
+        <a href="/login" class="mobile-only">Masuk</a>
+        <a href="/register" class="mobile-only">Daftar Gratis</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="/login" class="btn btn-ghost btn-sm">Masuk</a>
+        <a href="/register" class="btn btn-primary btn-sm">Daftar Gratis</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO HUD ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="hud-label yellow">SYS://REZZPAYQRIS — PAYMENT_NODE ONLINE</span>
+          <h1 class="hero-title">
+            <span class="line">Terima QRIS.</span>
+            <span class="line gradient-text">Otomatis. Instan.</span>
+            <span class="line"><span class="glitch-title neon-yellow" data-text="Tanpa Ribet.">Tanpa Ribet.</span></span>
+          </h1>
+          <p class="hero-sub">
+            Gateway QRIS dengan <b class="text-cyan">kode unik</b>, <b class="text-yellow">REST API</b> &amp;
+            <b class="text-magenta">Webhook HMAC-SHA256</b>. Satu integrasi untuk semua e-wallet &amp; mobile banking —
+            pembayaran terverifikasi otomatis, saldo langsung masuk.
+          </p>
+          <div class="hero-cta">
+            <a href="/register" class="btn btn-primary btn-lg"><i data-icon="bolt"></i>Mulai Terima Pembayaran</a>
+            <a href="#api" class="btn btn-ghost btn-lg"><i data-icon="code"></i>Lihat Dokumentasi API</a>
+          </div>
+          <div class="hero-meta">
+            <div><b data-count="99.9" data-suffix="%">0%</b><span>Uptime Node</span></div>
+            <div><b data-count="3" data-prefix="&lt;" data-suffix=" dtk">0</b><span>Auto-Verify</span></div>
+            <div><b id="feeMeta">0,7%</b><span>MDR Flat</span></div>
+          </div>
+        </div>
+
+        <div class="reveal" style="position:relative">
+          <span class="float-chip c1">▲ WEBHOOK 200 OK · 142ms</span>
+          <span class="float-chip c2">● PAID · Rp 75.312</span>
+          <div class="panel hud-terminal accent-yellow">
+            <div class="term-head">
+              <span>// LIVE_SETTLEMENT_FEED</span>
+              <span class="live-indicator"><span class="pulse-dot"></span>Streaming</span>
+            </div>
+            <div class="term-body">
+              <div class="hud-label">Saldo Merchant (Simulasi)</div>
+              <div class="hud-balance" id="heroBalance">Rp 12.480.900</div>
+              <div class="mini-bars" id="miniBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="feed" id="heroFeed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TICKER ================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="ticker"></div>
+    </div>
+
+    <!-- ================= 7 FITUR UNGGULAN ================= -->
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="hud-label">MODULE_LIST // 07</span>
+          <h2>7 Fitur Unggulan <span class="neon-yellow">REZZPAYQRIS</span></h2>
+          <p>Dirancang untuk developer, UMKM digital, toko game, SaaS, hingga bot Telegram/WhatsApp — semua yang kamu butuhkan untuk menerima pembayaran QRIS secara otomatis.</p>
+        </div>
+        <div class="grid-3">
+          <article class="panel feature-card hoverable reveal">
+            <span class="f-no">F_01</span>
+            <div class="f-icon"><i data-icon="qr"></i></div>
+            <h3>QRIS Dinamis + Kode Unik</h3>
+            <p>Setiap invoice mendapat nominal unik (mis. Rp50.000 → Rp50.127). Sistem anti-bentrok menjamin tidak ada dua invoice aktif dengan nominal sama.</p>
+          </article>
+          <article class="panel feature-card hoverable reveal">
+            <span class="f-no">F_02</span>
+            <div class="f-icon"><i data-icon="code"></i></div>
+            <h3>REST API Developer-First</h3>
+            <p>Buat invoice, cek status, batalkan, dan cek saldo cukup dengan header <span class="inline-code">x-api-key</span>. Response JSON konsisten &amp; mudah diintegrasikan.</p>
+          </article>
+          <article class="panel feature-card hoverable reveal accent-magenta">
+            <span class="f-no">F_03</span>
+            <div class="f-icon"><i data-icon="hook"></i></div>
+            <h3>Webhook HMAC-SHA256</h3>
+            <p>Notifikasi <span class="inline-code">payment.paid</span> ditandatangani HMAC-SHA256, lengkap dengan auto-retry exponential backoff hingga 5x.</p>
+          </article>
+          <article class="panel feature-card hoverable reveal">
+            <span class="f-no">F_04</span>
+            <div class="f-icon"><i data-icon="radar"></i></div>
+            <h3>Mutasi Real-time &amp; Auto-Match</h3>
+            <p>Worker memantau mutasi QRIS secara berkala lalu mencocokkan nominal persis ke invoice — status PAID tanpa konfirmasi manual.</p>
+          </article>
+          <article class="panel feature-card hoverable reveal accent-emerald">
+            <span class="f-no">F_05</span>
+            <div class="f-icon"><i data-icon="wallet"></i></div>
+            <h3>Saldo, Topup &amp; Withdraw</h3>
+            <p>Saldo merchant tercatat di ledger yang bisa diaudit. Tarik dana ke bank atau e-wallet favorit, diproses melalui Admin Command Center.</p>
+          </article>
+          <article class="panel feature-card hoverable reveal">
+            <span class="f-no">F_06</span>
+            <div class="f-icon"><i data-icon="ledger"></i></div>
+            <h3>Checkout &amp; Struk Digital</h3>
+            <p>Halaman bayar siap pakai dengan timer hitung mundur &amp; auto-polling, plus struk digital yang bisa diunduh sebagai gambar PNG.</p>
+          </article>
+          <article class="panel feature-card hoverable reveal wide accent-magenta" style="grid-column: 1 / -1">
+            <span class="f-no">F_07</span>
+            <div class="row wrap" style="align-items:flex-start;gap:28px">
+              <div class="f-icon" style="margin:0"><i data-icon="shield"></i></div>
+              <div class="flex-1" style="min-width:260px">
+                <h3>Keamanan Berlapis Kelas Fintech</h3>
+                <p>Verifikasi OTP email, captcha anti-bot + honeypot, rate limiting, API key yang di-hash SHA-256, proteksi CSRF, cookie httpOnly, proteksi SSRF pada webhook, ledger saldo atomic, dan audit log untuk setiap aksi sensitif.</p>
+              </div>
+              <div class="row wrap">
+                <span class="badge badge-paid">OTP</span><span class="badge badge-info">Anti-Bot</span>
+                <span class="badge badge-pending">Rate Limit</span><span class="badge badge-failed">Audit Log</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ALUR KODE UNIK ================= -->
+    <section class="section" id="alur" style="padding-top:20px">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="hud-label">EXECUTION_FLOW</span>
+          <h2>Cara Kerja Sistem <span class="neon-cyan">Kode Unik</span></h2>
+          <p>Empat langkah dari pembuatan invoice hingga saldo masuk — sepenuhnya otomatis.</p>
+        </div>
+        <div class="flow">
+          <div class="panel flow-step reveal"><div class="n">01</div><h4>Create Invoice</h4><p>Server kamu memanggil <span class="inline-code">POST /api/v1/qris/create</span> dengan nominal &amp; order ID.</p></div>
+          <div class="panel flow-step reveal"><div class="n">02</div><h4>Kode Unik + QRIS</h4><p>REZZPAYQRIS menambah kode unik ke nominal dan membuat QRIS dinamis (tag 54) dengan CRC16 valid.</p></div>
+          <div class="panel flow-step reveal"><div class="n">03</div><h4>Customer Scan</h4><p>Customer membayar via GoPay, OVO, DANA, ShopeePay, atau m-banking apa pun yang mendukung QRIS.</p></div>
+          <div class="panel flow-step reveal accent-yellow"><div class="n">04</div><h4>Auto-Match &amp; Webhook</h4><p>Mutasi masuk dicocokkan ke invoice → status PAID, saldo dikredit, webhook terkirim ke server kamu.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EKOSISTEM INTEGRASI ================= -->
+    <section class="section" id="ekosistem">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="hud-label magenta">NETWORK_COVERAGE</span>
+          <h2>Ekosistem Integrasi</h2>
+          <p>Satu kode QRIS diterima oleh seluruh aplikasi pembayaran berlogo QRIS di Indonesia, dan API REZZPAYQRIS mudah dipasang di stack apa pun.</p>
+        </div>
+        <div class="divider-label">Diterima oleh aplikasi pembayaran</div>
+        <div class="eco-grid">
+          <div class="panel eco-item reveal"><div class="logo">GoPay</div>E-WALLET</div>
+          <div class="panel eco-item reveal"><div class="logo">OVO</div>E-WALLET</div>
+          <div class="panel eco-item reveal"><div class="logo">DANA</div>E-WALLET</div>
+          <div class="panel eco-item reveal"><div class="logo">ShopeePay</div>E-WALLET</div>
+          <div class="panel eco-item reveal"><div class="logo">LinkAja</div>E-WALLET</div>
+          <div class="panel eco-item reveal"><div class="logo">BCA</div>M-BANKING</div>
+          <div class="panel eco-item reveal"><div class="logo">BRImo</div>M-BANKING</div>
+          <div class="panel eco-item reveal"><div class="logo">Livin'</div>M-BANKING</div>
+          <div class="panel eco-item reveal"><div class="logo">BNI</div>M-BANKING</div>
+          <div class="panel eco-item reveal"><div class="logo">BSI</div>M-BANKING</div>
+          <div class="panel eco-item reveal"><div class="logo">Jago</div>DIGITAL BANK</div>
+          <div class="panel eco-item reveal"><div class="logo">SeaBank</div>DIGITAL BANK</div>
+        </div>
+        <div class="divider-label mt-32">Siap dipasang di stack kamu</div>
+        <div class="eco-grid">
+          <div class="panel eco-item reveal accent-yellow"><div class="logo">Node.js</div>EXPRESS / NEXT</div>
+          <div class="panel eco-item reveal accent-yellow"><div class="logo">PHP</div>LARAVEL / CI</div>
+          <div class="panel eco-item reveal accent-yellow"><div class="logo">Python</div>DJANGO / FASTAPI</div>
+          <div class="panel eco-item reveal accent-yellow"><div class="logo">WooCommerce</div>WORDPRESS</div>
+          <div class="panel eco-item reveal accent-yellow"><div class="logo">Telegram</div>BOT API</div>
+          <div class="panel eco-item reveal accent-yellow"><div class="logo">WhatsApp</div>BOT / CS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= API ================= -->
+    <section class="section" id="api">
+      <div class="container api-grid">
+        <div class="reveal">
+          <span class="hud-label yellow">DEVELOPER_API // v1</span>
+          <h2>Integrasi dalam <span class="neon-yellow">5 Menit</span></h2>
+          <p class="dim">Autentikasi cukup dengan header <span class="inline-code">x-api-key: rzp_live_…</span>. Ambil API key dari Dashboard &rarr; Developer API.</p>
+          <div class="mt-24">
+            <div class="endpoint"><span class="method post">POST</span><span>/api/v1/qris/create</span></div>
+            <div class="endpoint"><span class="method get">GET</span><span>/api/v1/qris/status/:id</span></div>
+            <div class="endpoint"><span class="method post">POST</span><span>/api/v1/qris/cancel/:id</span></div>
+            <div class="endpoint"><span class="method get">GET</span><span>/api/v1/transactions</span></div>
+            <div class="endpoint"><span class="method get">GET</span><span>/api/v1/balance</span></div>
+            <div class="endpoint"><span class="method hook">HOOK</span><span>payment.paid · payment.expired · payment.cancelled</span></div>
+          </div>
+          <div class="alert warn mt-24 small">
+            Signature webhook: <span class="inline-code">HMAC_SHA256(secret, timestamp + "." + raw_body)</span>
+            dikirim di header <span class="inline-code">X-Rezzpay-Signature</span> &amp; <span class="inline-code">X-Rezzpay-Timestamp</span>.
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="code-block" id="codeSwitcher">
+            <div class="code-head">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div class="tabs" role="tablist">
+                <button class="tab active" data-lang="curl">cURL</button>
+                <button class="tab" data-lang="node">Node.js</button>
+                <button class="tab" data-lang="php">PHP</button>
+                <button class="tab" data-lang="python">Python</button>
+                <button class="tab" data-lang="webhook">Webhook</button>
+                <button class="tab" data-lang="response">Response</button>
+              </div>
+            </div>
+            <button class="btn btn-plain btn-xs copy-btn" id="copyCode"><i data-icon="copy"></i>Copy</button>
+            <pre><code id="codeOut"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="hud-label">KNOWLEDGE_BASE</span>
+          <h2>Pertanyaan yang Sering Diajukan</h2>
+        </div>
+        <div class="faq" id="faqList">
+          <div class="panel faq-item reveal"><button class="faq-q">Apa itu sistem kode unik pada REZZPAYQRIS?<span class="ico">+</span></button>
+            <div class="faq-a"><div>Kode unik adalah angka kecil (mis. 1–999) yang ditambahkan ke nominal invoice. Karena setiap invoice aktif memiliki total nominal yang berbeda, mutasi QRIS yang masuk bisa dicocokkan secara otomatis dan akurat ke invoice yang tepat.</div></div></div>
+          <div class="panel faq-item reveal"><button class="faq-q">Aplikasi apa saja yang bisa membayar?<span class="ico">+</span></button>
+            <div class="faq-a"><div>Semua aplikasi yang mendukung QRIS: GoPay, OVO, DANA, ShopeePay, LinkAja, serta mobile banking seperti BCA, BRImo, Livin' by Mandiri, BNI, BSI, Jago, SeaBank, dan lainnya.</div></div></div>
+          <div class="panel faq-item reveal"><button class="faq-q">Berapa biaya transaksinya?<span class="ico">+</span></button>
+            <div class="faq-a"><div>Biaya (MDR) saat ini <b class="text-yellow" id="faqFee">0,7%</b> per transaksi sukses, dipotong otomatis saat saldo dikredit. Tidak ada biaya pendaftaran maupun biaya bulanan.</div></div></div>
+          <div class="panel faq-item reveal"><button class="faq-q">Bagaimana cara memverifikasi webhook?<span class="ico">+</span></button>
+            <div class="faq-a"><div>Hitung <span class="inline-code">HMAC-SHA256(webhook_secret, X-Rezzpay-Timestamp + "." + raw_body)</span> lalu bandingkan dengan header <span class="inline-code">X-Rezzpay-Signature</span> (format <span class="inline-code">sha256=&lt;hex&gt;</span>). Tolak request jika timestamp lebih tua dari 5 menit.</div></div></div>
+          <div class="panel faq-item reveal"><button class="faq-q">Kapan saldo bisa ditarik?<span class="ico">+</span></button>
+            <div class="faq-a"><div>Saldo bisa ditarik kapan saja selama memenuhi minimum penarikan. Permintaan diproses oleh tim admin melalui Command Center dan dana dikirim ke rekening bank atau e-wallet yang kamu pilih.</div></div></div>
+          <div class="panel faq-item reveal"><button class="faq-q">Apa yang terjadi jika invoice kedaluwarsa?<span class="ico">+</span></button>
+            <div class="faq-a"><div>Invoice berstatus EXPIRED, slot kode unik dilepas, dan webhook <span class="inline-code">payment.expired</span> dikirim. Jika customer terlanjur membayar, mutasi tetap tercatat dan admin dapat menandai transaksi PAID secara manual.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="panel cta-band accent-yellow reveal">
+          <span class="hud-label yellow">READY_TO_JACK_IN?</span>
+          <h2 class="mt-16">Aktifkan Gateway QRIS-mu Hari Ini</h2>
+          <p class="dim">Daftar gratis, verifikasi OTP, generate API key — dan mulai terima pembayaran otomatis.</p>
+          <div class="row wrap mt-24" style="justify-content:center">
+            <a href="/register" class="btn btn-primary btn-lg">Buat Akun REZZPAYQRIS</a>
+            <a href="/login" class="btn btn-ghost btn-lg">Saya Sudah Punya Akun</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand"><span class="brand-mark">R</span><span class="brand-text">REZZ<span>PAY</span><em>QRIS</em></span></a>
+          <p class="muted small mt-16">QRIS Payment Gateway &amp; API Aggregator dengan sistem kode unik, REST API, dan webhook HMAC-SHA256.</p>
+        </div>
+        <div><h4>PRODUK</h4><ul><li><a href="#fitur">Fitur</a></li><li><a href="#alur">Cara Kerja</a></li><li><a href="#ekosistem">Ekosistem</a></li></ul></div>
+        <div><h4>DEVELOPER</h4><ul><li><a href="#api">REST API</a></li><li><a href="#api">Webhook</a></li><li><a href="/dashboard">Dashboard</a></li></ul></div>
+        <div><h4>AKUN</h4><ul><li><a href="/login">Masuk</a></li><li><a href="/register">Daftar</a></li><li><a href="#faq">Bantuan</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> REZZPAYQRIS. All systems nominal.</span>
+        <span><span class="pulse-dot"></span>&nbsp; NODE_STATUS: ONLINE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>
